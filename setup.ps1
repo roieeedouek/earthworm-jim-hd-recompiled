@@ -19,7 +19,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$sdkVersion = '0.12.0'
+# The SDK build that adds the physical-memory offset in code on every host (REX_PHYSICAL_OFFSET_IN_CODE),
+# so the game's memory views all start on a 16 KiB page: the PS5 (prospero-win) has no smaller page.
+$sdkVersion = '0.12.0.1-dev.g96f3193d'
+$sdkRelease = 'https://github.com/roieeedouek/rexglue-sdk/releases/download/v0.12.0-ps5.1'
 $sdkDir = Join-Path $root 'tools\rexglue'
 $rexglue = Join-Path $sdkDir 'win-amd64\bin\rexglue.exe'
 $game = Join-Path $root 'game'
@@ -35,7 +38,7 @@ function Get-Sdk([string]$platform) {
     $name = "rexglue-sdk-$sdkVersion-$platform.zip"
     $zip = Join-Path $sdkDir $name
     Write-Host "Downloading ReXGlue SDK $sdkVersion ($platform)..."
-    Invoke-WebRequest -Uri "https://github.com/rexglue/rexglue-sdk/releases/download/v$sdkVersion/$name" -OutFile $zip
+    Invoke-WebRequest -Uri "$sdkRelease/$name" -OutFile $zip
     if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
     Expand-Archive -Path $zip -DestinationPath $sdkDir -Force
     Remove-Item $zip
