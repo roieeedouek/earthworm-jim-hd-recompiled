@@ -22,8 +22,8 @@ $root = $PSScriptRoot
 # The SDK build for the PS5 (prospero-win), whose pages are 16 KiB: it adds the physical-memory offset in
 # code on every host (REX_PHYSICAL_OFFSET_IN_CODE), so the memory views start on a 16 KiB page, and it
 # watches whole host pages when Wine names their size (WINE_HOST_PAGE_SIZE).
-$sdkVersion = '0.12.0.2-dev.ge4d0b008'
-$sdkRelease = 'https://github.com/roieeedouek/rexglue-sdk/releases/download/v0.12.0-ps5.2'
+$sdkVersion = '0.12.0.3-dev.g4909d040'
+$sdkRelease = 'https://github.com/roieeedouek/rexglue-sdk/releases/download/v0.12.0-ps5.3'
 $sdkDir = Join-Path $root 'tools\rexglue'
 $rexglue = Join-Path $sdkDir 'win-amd64\bin\rexglue.exe'
 $game = Join-Path $root 'game'
